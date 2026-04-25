@@ -27,8 +27,8 @@ https://jobportal-7x5x.onrender.com
 
 # Run Locally
 
-pip install -r requirements.txt
-python manage.py migrate
+pip install -r requirements.txt \n
+python manage.py migrate \n
 python manage.py runserver
 
 # Author
