@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Job Portal</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f5f5f5;
+    transition:0.3s;
+}
+
+header{
+    background:#1e3c72;
+    color:white;
+    padding:18px 35px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+header h1{
+    margin:0;
+    font-size:42px;
+    white-space:nowrap;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.logout-form{
+    display:inline;
+    margin:0;
+}
+
+.logout-btn{
+    background:none;
+    border:none;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    padding:0;
+    margin:0;
+    font-size:16px;
+}
+
+.username{
+    color:#ffd700;
+    font-weight:bold;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    margin-top:40px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+    transition:0.3s;
+}
+
+button{
+    background:#1e3c72;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    margin-right:8px;
+    margin-top:8px;
+    cursor:pointer;
+}
+
+.notfound{
+    background:white;
+    padding:30px;
+    margin:30px auto;
+    width:60%;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+    font-size:24px;
+    font-weight:bold;
+    color:red;
+}
+
+.dark{
+    background:#121212;
+    color:white;
+}
+
+.dark .card,
+.dark .notfound{
+    background:#1e1e1e;
+    color:white;
+}
+
+.dark input{
+    background:#2a2a2a;
+    color:white;
+    border:1px solid gray;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Job Portal</h1>
+
+    <nav>
+        <a href="/">Home</a>
+
+        {% if user.is_authenticated %}
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/profile/">Profile</a>
+
+            {% if user.is_staff %}
+            <a href="/post-job/">Post Job</a>
+            {% endif %}
+
+            <form action="/accounts/logout/" method="POST" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+
+            <span class="username">{{ user.username }}</span>
+
+            <button onclick="toggleMode()">🌙</button>
+
+        {% else %}
+            <a href="/signup/">Signup</a>
+            <a href="/accounts/login/">Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+{% if messages %}
+    {% for message in messages %}
+        <p style="
+            text-align:center;
+            background:#d4edda;
+            color:#155724;
+            padding:10px;
+            width:50%;
+            margin:auto;
+            border-radius:8px;">
+            {{ message }}
+        </p>
+        <br>
+    {% endfor %}
+{% endif %}
+
+<form method="GET" style="text-align:center; margin:30px;">
+    <input type="text" name="search" placeholder="Search Jobs">
+    <input type="text" name="location" placeholder="Location">
+    <button type="submit">Search</button>
+</form>
+
+<div class="container">
+
+{% for job in jobs %}
+<div class="card">
+    <h2>{{ job.title }}</h2>
+    <p><b>Company:</b> {{ job.company }}</p>
+    <p><b>Location:</b> {{ job.location }}</p>
+    <p><b>Salary:</b> ₹{{ job.salary }}</p>
+    <p>{{ job.description }}</p>
+
+    <a href="/apply/{{ job.id }}/">
+        <button>Apply Now</button>
+    </a>
+
+    {% if user == job.owner %}
+    <a href="/edit-job/{{ job.id }}/">
+        <button>Edit</button>
+    </a>
+
+    <a href="/delete-job/{{ job.id }}/">
+        <button style="background:red;">Delete</button>
+    </a>
+    {% endif %}
+</div>
+
+{% empty %}
+
+<div class="notfound">
+    No Jobs Found 🔍
+</div>
+
+{% endfor %}
+
+</div>
+
+<script>
+function toggleMode(){
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>

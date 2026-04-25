@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(to right,#1e3c72,#2a5298);
+}
+
+.container{
+    width:85%;
+    margin:40px auto;
+}
+
+.header{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+    margin-bottom:30px;
+}
+
+.header h1{
+    margin:0;
+    color:#1e3c72;
+}
+
+.header p{
+    color:#555;
+    margin-top:8px;
+}
+
+.stats{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.stat-box{
+    flex:1;
+    min-width:220px;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 0 12px rgba(0,0,0,0.15);
+}
+
+.stat-box h2{
+    margin:0;
+    color:#1e3c72;
+    font-size:32px;
+}
+
+.stat-box p{
+    margin-top:8px;
+    color:#555;
+}
+
+.section-title{
+    color:white;
+    margin-bottom:15px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:18px;
+    border-radius:12px;
+    box-shadow:0 0 12px rgba(0,0,0,0.15);
+}
+
+.card h3{
+    margin:0;
+    color:#1e3c72;
+}
+
+.card p{
+    margin:8px 0;
+    color:#444;
+}
+
+.empty{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    text-align:center;
+    font-size:20px;
+    color:red;
+}
+
+.home-btn{
+    display:inline-block;
+    margin-top:25px;
+    text-decoration:none;
+    background:#28a745;
+    color:white;
+    padding:12px 22px;
+    border-radius:8px;
+}
+
+.home-btn:hover{
+    background:#218838;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">
+    <h1>Welcome, {{ user.username }}</h1>
+    <p>Your Job Application Dashboard</p>
+</div>
+
+<div class="stats">
+    <div class="stat-box">
+        <h2>{{ applications|length }}</h2>
+        <p>Total Applications</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>{{ user.username }}</h2>
+        <p>User Name</p>
+    </div>
+</div>
+
+<h2 class="section-title">Applied Jobs</h2>
+
+{% for app in applications %}
+<div class="card">
+    <h3>{{ app.job.title }}</h3>
+    <p><b>Company:</b> {{ app.job.company }}</p>
+    <p><b>Location:</b> {{ app.job.location }}</p>
+    <p><b>Salary:</b> ₹{{ app.job.salary }}</p>
+    <p><b>Applied On:</b> {{ app.applied_on }}</p>
+</div>
+
+{% empty %}
+
+<div class="empty">
+    No Jobs Applied Yet 🚫
+</div>
+
+{% endfor %}
+
+<a href="/" class="home-btn">Back to Home</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Job</title>
+</head>
+<body>
+
+<h1>Edit Job</h1>
+
+<form method="POST">
+{% csrf_token %}
+
+<input type="text" name="title" value="{{ job.title }}"><br><br>
+<input type="text" name="company" value="{{ job.company }}"><br><br>
+<input type="text" name="location" value="{{ job.location }}"><br><br>
+<input type="number" name="salary" value="{{ job.salary }}"><br><br>
+<input type="text" name="skills" value="{{ job.skills }}"><br><br>
+
+<textarea name="description">{{ job.description }}</textarea><br><br>
+
+<button type="submit">Update Job</button>
+
+</form>
+
+</body>
+</html>
